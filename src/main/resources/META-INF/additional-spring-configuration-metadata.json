@@ -1,0 +1,105 @@
+{
+  "properties": [
+    {
+      "name": "canal-like.mysql.host",
+      "type": "java.lang.String",
+      "description": "MySQL host address for binlog connection",
+      "defaultValue": "localhost"
+    },
+    {
+      "name": "canal-like.mysql.port",
+      "type": "java.lang.Integer",
+      "description": "MySQL port for binlog connection",
+      "defaultValue": 3306
+    },
+    {
+      "name": "canal-like.mysql.username",
+      "type": "java.lang.String",
+      "description": "MySQL username with REPLICATION SLAVE privilege"
+    },
+    {
+      "name": "canal-like.mysql.password",
+      "type": "java.lang.String",
+      "description": "MySQL password"
+    },
+    {
+      "name": "canal-like.mysql.serverId",
+      "type": "java.lang.Long",
+      "description": "Unique slave server ID for binlog replication",
+      "defaultValue": 1001
+    },
+    {
+      "name": "canal-like.mysql.charset",
+      "type": "java.lang.String",
+      "description": "Character set for MySQL connection",
+      "defaultValue": "UTF-8"
+    },
+    {
+      "name": "canal-like.binlog.filename",
+      "type": "java.lang.String",
+      "description": "Starting binlog filename (optional, if empty starts from current position)"
+    },
+    {
+      "name": "canal-like.binlog.position",
+      "type": "java.lang.Long",
+      "description": "Starting position in binlog file",
+      "defaultValue": 4
+    },
+    {
+      "name": "canal-like.binlog.gtidSet",
+      "type": "java.lang.String",
+      "description": "GTID set for starting position (optional)"
+    },
+    {
+      "name": "canal-like.binlog.keepAlive",
+      "type": "java.lang.Boolean",
+      "description": "Enable keep alive for binlog connection",
+      "defaultValue": true
+    },
+    {
+      "name": "canal-like.binlog.keepAliveInterval",
+      "type": "java.lang.Long",
+      "description": "Keep alive interval in milliseconds",
+      "defaultValue": 60000
+    },
+    {
+      "name": "canal-like.filter.includeDatabases",
+      "type": "java.util.List<java.lang.String>",
+      "description": "List of databases to include in binlog monitoring"
+    },
+    {
+      "name": "canal-like.filter.excludeTables",
+      "type": "java.util.List<java.lang.String>",
+      "description": "List of table patterns to exclude from binlog monitoring (supports wildcards)"
+    },
+    {
+      "name": "canal-like.filter.includeEventTypes",
+      "type": "java.util.List<java.lang.String>",
+      "description": "List of binlog event types to include (WRITE_ROWS, UPDATE_ROWS, DELETE_ROWS)"
+    },
+    {
+      "name": "canal-like.kafka.topic",
+      "type": "java.lang.String",
+      "description": "Default Kafka topic for publishing binlog events",
+      "defaultValue": "canal-changes"
+    },
+    {
+      "name": "canal-like.kafka.topicPrefix",
+      "type": "java.lang.String",
+      "description": "Prefix for Kafka topic names",
+      "defaultValue": "canal-"
+    },
+    {
+      "name": "canal-like.redis.positionKey",
+      "type": "java.lang.String",
+      "description": "Redis key for storing binlog position",
+      "defaultValue": "canal-like:position"
+    },
+    {
+      "name": "canal-like.redis.saveInterval",
+      "type": "java.lang.Long",
+      "description": "Interval for saving binlog position to Redis (milliseconds)",
+      "defaultValue": 1000
+    }
+  ]
+}

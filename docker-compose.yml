@@ -1,0 +1,23 @@
+# 使用 v3.8 版本的 docker-compose 语法
+version: '3.8'
+
+# 定义所有服务
+services:
+  # 定义一个名为 'redis' 的服务
+  redis:
+    image: redis:7-alpine
+
+    container_name: my-redis-service
+
+    restart: always
+
+    ports:
+      - "6379:6379"
+
+    volumes:
+      - redis-data:/data
+
+
+
+volumes:
+  redis-data:
